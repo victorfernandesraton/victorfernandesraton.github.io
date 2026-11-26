@@ -6,7 +6,7 @@ Personal blog (`vraton.dev`) built with **Lume 4 on Node.js/npm — not Deno**. 
 
 - `npm run serve` — dev server on localhost:3000; sets `LUME_DRAFTS=true` (drafts visible)
 - `npm run build` — production build into `_site/`; sets `LUME_DRAFTS=false` (drafts hidden)
-- `npm run ci` — `npm run check` + `npm run lint` (`tsc --noEmit` + ESLint); CI runs it before every deploy, run it locally before commits
+- `npm run ci` — `npm run check` + `npm run lint` (`tsc --noEmit` + oxlint); CI runs it before every deploy, run it locally before commits
 - `npm run build -- --dry-run` for a no-write build test
 
 ## Critical gotchas

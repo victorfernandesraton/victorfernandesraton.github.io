@@ -11,7 +11,7 @@
     "serve": "LUME_DRAFTS=true lume build -s",
     "build": "LUME_DRAFTS=false lume build",
     "check": "tsc --noEmit",
-    "lint": "eslint .",
+    "lint": "oxlint .",
     "ci": "npm run check && npm run lint"
   },
   "dependencies": {
@@ -37,13 +37,11 @@
     "markdown-it-link-attributes": "^4.0.1"
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.5",
     "@types/markdown-it-link-attributes": "^3.0.5",
     "@types/node": "^26.6.6",
-    "eslint": "^9.39.5",
     "globals": "^17.14.0",
-    "typescript": "^6.0.3",
-    "typescript-eslint": "^8.36.0"
+    "oxlint": "^1.95.0",
+    "typescript": "^7.0.2"
   },
   "author": {
     "name": "Victor Raton",
