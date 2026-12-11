@@ -21,6 +21,7 @@
     "@lumeland/plugin-code-highlight": "^1.0.0",
     "@lumeland/plugin-favicon": "^1.0.0",
     "@lumeland/plugin-feed": "^1.0.0",
+    "@lumeland/plugin-git-info": "^1.0.0",
     "@lumeland/plugin-google-fonts": "^1.0.0",
     "@lumeland/plugin-image-size": "^1.0.0",
     "@lumeland/plugin-inline": "^1.0.0",

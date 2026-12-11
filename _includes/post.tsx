@@ -22,6 +22,7 @@ export default function (
 
   // frontmatter tags may be a string or an array
   const tagList: string[] = Array.isArray(tags) ? tags : tags ? [tags] : [];
+  const cssHref = `/theme.css${data.gitInfo?.hash ? `?v=${data.gitInfo.hash.slice(0, 7)}` : ""}`;
 
   const upCover = cover ? page.data.url + cover.split(".")[0] : undefined;
   const coverPath = cover ? page.data.url + cover : undefined;
@@ -62,13 +63,13 @@ export default function (
           <link rel="icon" href="/favicon.ico" sizes="32x32" />
           <link
             rel="preload"
-            href="/theme.css"
+            href={cssHref}
             as="style"
             fetchpriority="high"
           />
           <link
             rel="stylesheet"
-            href="/theme.css"
+            href={cssHref}
           />
           {coverPreload.map(([srcset, media, href]) => (
             <link

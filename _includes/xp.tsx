@@ -15,6 +15,7 @@ export default function (
 
   // frontmatter tags may be a string or an array
   const tagList: string[] = Array.isArray(tags) ? tags : tags ? [tags] : [];
+  const cssHref = `/theme.css${data.gitInfo?.hash ? `?v=${data.gitInfo.hash.slice(0, 7)}` : ""}`;
 
   return (
     <>
@@ -26,7 +27,7 @@ export default function (
           <link rel="icon" href="/favicon.ico" sizes="32x32" />
           <link
             rel="stylesheet"
-            href="/theme.css"
+            href={cssHref}
             media="print"
             onload="this.media='all'"
           />

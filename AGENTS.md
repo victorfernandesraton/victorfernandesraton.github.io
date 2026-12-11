@@ -28,7 +28,8 @@ Personal blog (`vraton.dev`) built with **Lume 4 on Node.js/npm — not Deno**. 
 ## Build-time data & components
 
 - Components invoked as `<comp.X />` receive the current page data automatically; explicit props override it.
-- `commitSha` / `commitUrl` are resolved once at build in `_config.ts` (`GITHUB_SHA` in CI → `git rev-parse --short HEAD` locally → github commit link); the footer renders `@[short sha]` linking to the commit.
+- Git metadata comes from the `git-info` plugin (`@lumeland/plugin-git-info`): a global `gitInfo = { branch, hash, tag }` (full hash; branch is **empty** in CI — Actions checks out in detached HEAD — and `tag` is `undefined` unless the workflow uses `fetch-depth: 0`). The footer slices `gitInfo.hash.slice(0, 7)` and builds the commit link with the `repoSlug` global (`package.json` → `repository` first, then `GITHUB_REPOSITORY`, then `git remote`).
+- Every `theme.css` reference (preload + stylesheet) is cache-busted with `?v=<short hash>`; the two hrefs must stay identical or the preload is wasted. `cssHref` is computed per layout from `gitInfo`.
 - The repo slug comes from `package.json` → `repository` first, then `GITHUB_REPOSITORY`, then `git remote`.
 
 ## Deploy

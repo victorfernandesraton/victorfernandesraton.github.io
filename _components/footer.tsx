@@ -4,20 +4,26 @@ type Social = {
 };
 
 export default function (
-  { social = [], commitSha, commitUrl }: {
+  { social = [], gitInfo, repoSlug }: {
     social?: Social[];
-    commitSha?: string;
-    commitUrl?: string;
+    gitInfo?: { hash?: string };
+    repoSlug?: string;
   },
 ) {
   const year = new Date().getFullYear();
+  const shortHash = gitInfo?.hash?.slice(0, 7);
   return (
     <footer>
       <p>Developed with &#128156; by victorfernandesraton</p>
-      {commitSha && commitUrl && (
+      {shortHash && repoSlug && (
         <p class="commit-info">
           deploy{" "}
-          <a href={commitUrl} rel="nofollow">@{commitSha.slice(0, 7)}</a>
+          <a
+            href={`https://github.com/${repoSlug}/commit/${shortHash}`}
+            rel="nofollow"
+          >
+            @{shortHash}
+          </a>
         </p>
       )}
       <a class="powered-by" href="https://lume.land">

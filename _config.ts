@@ -19,6 +19,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import svgo from "@lumeland/plugin-svgo";
 import picture from "@lumeland/plugin-picture";
+import gitInfo from "@lumeland/plugin-git-info";
 
 /** Fields read from package.json at build time. */
 type PackageJson = {
@@ -42,23 +43,6 @@ const readPackageJson = (): PackageJson => {
     }
 };
 
-/**
- * Short SHA of the commit that produced the build.
- * In CI this comes from GITHUB_SHA, locally from `git rev-parse`.
- */
-const getCommitSha = (): string => {
-    const envSha = process.env.GITHUB_SHA ?? process.env.COMMIT_SHA;
-    if (envSha) return envSha;
-    try {
-        return execFileSync("git", ["rev-parse", "--short", "HEAD"], {
-            encoding: "utf-8",
-            timeout: 5000,
-        }).trim();
-    } catch {
-        return "";
-    }
-};
-
 /** Owner/repo slug of the project (package.json → CI → git origin). */
 const getRepoSlug = (): string => {
     const pkg = readPackageJson();
@@ -79,11 +63,6 @@ const getRepoSlug = (): string => {
         return "victorfernandesraton/victorfernandesraton.github.io";
     }
 };
-
-const commitSha = getCommitSha();
-const commitUrl = commitSha
-    ? `https://github.com/${getRepoSlug()}/commit/${commitSha}`
-    : "";
 
 /**
  * Types of the markdown-it plugins accepted by Lume. They come from the copy of
@@ -223,8 +202,7 @@ site.use(lightningCss({
     },
 }));
 site.data("sitename", "vraton.dev");
-site.data("commitSha", commitSha);
-site.data("commitUrl", commitUrl);
+site.data("repoSlug", getRepoSlug());
 site.data("theme", "everforest-dark");
 site.use(jsx());
 type SvgoOptions = NonNullable<Parameters<typeof svgo>[0]>;
@@ -290,6 +268,7 @@ site.use(feed({
     },
 }));
 site.use(imageSize());
+site.use(gitInfo());
 
 // font logo  - Universe 75 Black
 // font title - Univers LT 49 Light Ultra Condensed

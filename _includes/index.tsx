@@ -12,6 +12,7 @@ export default function (
     fullDate,
     monthYear,
     social,
+    gitInfo,
   }: Lume.Data,
 ) {
   const recent = search.pages(`lang=${lang} type=post`, "date=desc", 3);
@@ -20,6 +21,7 @@ export default function (
     "start_date=desc end_date=desc",
     3,
   );
+  const cssHref = `/theme.css${gitInfo?.hash ? `?v=${gitInfo.hash.slice(0, 7)}` : ""}`;
 
   return (
     <>
@@ -32,13 +34,13 @@ export default function (
           <link rel="icon" href="/favicon.ico" sizes="32x32" />
           <link
             rel="preload"
-            href="/theme.css"
+            href={cssHref}
             as="style"
             fetchpriority="high"
           />
           <link
             rel="stylesheet"
-            href="/theme.css"
+            href={cssHref}
           />
           <meta name="description" content={description} />
         </head>

@@ -1,6 +1,7 @@
 export default function (
-  { title, description, comp, lang, nav, theme }: Lume.Data,
+  { title, description, comp, lang, nav, theme, gitInfo }: Lume.Data,
 ) {
+  const cssHref = `/theme.css${gitInfo?.hash ? `?v=${gitInfo.hash.slice(0, 7)}` : ""}`;
   return (
     <>
       {{ __html: "<!DOCTYPE html>" }}
@@ -9,7 +10,7 @@ export default function (
           <title>{title}</title>
           <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
           <link rel="icon" href="/favicon.ico" sizes="32x32" />
-          <link rel="stylesheet" href="/theme.css" />
+          <link rel="stylesheet" href={cssHref} />
           <meta name="viewport" content="width=device-width,initial-scale=1" />
           <meta name="description" content={description} />
         </head>
