@@ -8,6 +8,7 @@
     "@parcel/watcher": false
   },
   "scripts": {
+    "start": "LUME_DRAFTS=true lume build -s",
     "serve": "LUME_DRAFTS=true lume build -s",
     "build": "LUME_DRAFTS=false lume build",
     "check": "tsc --noEmit",
