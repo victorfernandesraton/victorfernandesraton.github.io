@@ -390,10 +390,10 @@ Antes de sair copiando e colando comandos que envolvem initramfs, parâmetros de
 
 | Se algo der errado...               | Como resolver                                  |
 | ----------------------------------- | ---------------------------------------------- |
-| HDMI não mostra imagem após reboot  | Bootar com kernel anterior no menu do GRUB     |
-| Parâmetro quebrou o boot            | Editar a linha do kernel no GRUB (tecla `e`)   |
-| Quer desfazer tudo                  | Remover `drm.edid_firmware=` do GRUB + reboot  |
-| Modo novo causa flickering          | Selecionar 1920x1080 nas configs do KDE        |
+| HDMI não mostra imagem após reboot| Bootar com kernel anterior no menu do GRUB|
+| Parâmetro quebrou o boot| Editar a linha do kernel no GRUB (tecla `e`)|
+| Quer desfazer tudo| Remover `drm.edid_firmware=` do GRUB + reboot|
+| Modo novo causa flickering| Selecionar 1920x1080 nas configs do KDE|
 
 O EDID override é **volátil** — ele existe só na RAM do kernel e desaparece no reboot se você remover o parâmetro. O monitor **nunca** é alterado fisicamente.
 
